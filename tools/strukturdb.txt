@@ -1,0 +1,87 @@
+STRUKTUR DATABASE APK LAPOR KEBERSIHAN
+======================================
+
+Sumber referensi:
+- tools/database_setup.sql
+- tools/database_migration.sql
+- tools/database_fix_pelapor_fk.sql
+- app/Database.php
+
+Database yang dipakai aplikasi:
+- app/Database.php menghubungkan aplikasi ke database `Laporkebersihan-oop`.
+- database_setup.sql dan database_migration.sql menggunakan database
+  `apklaporkebersihanmariescha`.
+- Nama database pada file-file tersebut belum konsisten. Samakan nama database
+  sebelum menjalankan setup atau migration agar perubahan masuk ke database
+  yang dipakai aplikasi.
+
+TABEL DAN KOLOM
+---------------
+
+1. kategori
+   - idkategori       INT, PRIMARY KEY, AUTO_INCREMENT
+   - namakategori     VARCHAR(50), NOT NULL
+   - deskripsi        VARCHAR(150), NOT NULL
+
+2. lokasi
+   - idlokasi         INT, PRIMARY KEY, AUTO_INCREMENT
+   - namalokasi       VARCHAR(50), NOT NULL
+   - deskripsi        VARCHAR(150), NOT NULL
+   - alamatlengkap    TEXT, NOT NULL
+
+3. pelapor
+   - idpelapor        INT, PRIMARY KEY, AUTO_INCREMENT
+   - namapelapor      VARCHAR(100), NOT NULL
+   - kelas            VARCHAR(15), NOT NULL
+   - foto             VARCHAR(50), NOT NULL, DEFAULT ''
+
+4. user
+   - iduser           INT, PRIMARY KEY, AUTO_INCREMENT
+   - namauser         VARCHAR(30), NOT NULL
+   - username         VARCHAR(30), NOT NULL, UNIQUE
+   - password         VARCHAR(30), NOT NULL
+   - nohp             VARCHAR(15), NOT NULL
+   - alamat           VARCHAR(150), NOT NULL
+   - role             ENUM('pelapor','user','admin','petugas'),
+                      NOT NULL, DEFAULT 'pelapor'
+   - foto             VARCHAR(50), NOT NULL, DEFAULT ''
+
+5. pelaporan
+   - idpelaporan      INT, PRIMARY KEY, AUTO_INCREMENT
+   - idpelapor        INT, NOT NULL
+   - idkategori       INT, NULL
+   - idlokasi         INT, NULL
+   - iduser           INT, NULL
+   - deskripsilengkap VARCHAR(255), NOT NULL
+   - keterangan       VARCHAR(255), NULL
+   - foto             VARCHAR(50), NOT NULL, DEFAULT ''
+   - kategori         VARCHAR(255), NULL
+   - lokasi           VARCHAR(255), NULL
+   - status           VARCHAR(50), NOT NULL, DEFAULT 'Pending'
+   - tanggapan        TEXT, NULL
+   - tanggal          DATETIME, NOT NULL, DEFAULT CURRENT_TIMESTAMP
+
+INDEKS DAN RELASI
+-----------------
+
+- user.username unik.
+- pelaporan.idpelapor, idkategori, idlokasi, dan iduser memiliki indeks.
+- pelaporan.idpelapor terhubung ke pelapor.idpelapor.
+  ON UPDATE CASCADE, ON DELETE RESTRICT.
+- database_setup.sql mendefinisikan indeks untuk idkategori, idlokasi, dan
+  iduser, tetapi belum mendefinisikan foreign key untuk ketiganya.
+- database_setup.sql saat ini tidak mendefinisikan tabel `tanggapan` terpisah;
+  tanggapan laporan disimpan pada kolom `pelaporan.tanggapan`.
+
+Diagram relasi:
+
+pelapor (1) -------- (N) pelaporan
+kategori (1) ------- (N) pelaporan   [kolom idkategori, belum FK di setup]
+lokasi (1) --------- (N) pelaporan   [kolom idlokasi, belum FK di setup]
+user (1) ------------ (N) pelaporan  [kolom iduser, belum FK di setup]
+
+Catatan:
+- Isi di atas merangkum skema yang didefinisikan database_setup.sql dan
+  migration. Dump lama laporkebersihanmariescha.sql menggunakan tabel/kolom
+  lama seperti `siswa` dan `tanggapan`; jangan dianggap sama dengan skema aktif.
+- Periksa skema database aktual sebelum menjalankan SQL yang mengubah tabel.

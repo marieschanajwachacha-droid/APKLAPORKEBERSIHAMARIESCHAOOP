@@ -1,0 +1,88 @@
+STRUKTUR APLIKASI APK LAPOR KEBERSIHAN
+======================================
+
+ROOT
+----
+index.php                 Entry halaman utama
+home.php                  Route halaman beranda
+login.php                 Pilihan portal login
+loginuser.php             Route login admin/petugas
+loginpelapor.php          Route login pelapor
+registerpelapor.php       Route registrasi pelapor
+daftarlaporan.php         Route daftar laporan publik
+detillaporan.php          Route detail laporan publik
+tentang.php               Route halaman tentang
+composer.json             Konfigurasi autoload Composer
+
+app/                      Fondasi OOP dan layanan aplikasi
+  Auth.php                Autentikasi dan logout
+  BaseRepository.php      Operasi dasar database
+  Database.php            Koneksi database
+  Repositories.php        Repository untuk data aplikasi
+  Session.php             Pengelolaan dan validasi sesi
+  Upload.php              Validasi dan penyimpanan unggahan
+  bootstrap.php           Memuat class fondasi aplikasi
+
+src/
+  Controllers/            Controller OOP
+    AuthController.php
+    DashboardController.php
+    KategoriController.php
+    LandingController.php
+    LaporanController.php
+    LokasiController.php
+    PelaporanController.php
+    PelaporController.php
+    UserController.php
+  Models/                 Model OOP
+    Kategori.php
+    Lokasi.php
+    Pelaporan.php
+    Pelapor.php
+    User.php
+
+views/                    Halaman tampilan
+  auth/                   Login, registrasi, dan logout
+  component/              Komponen bersama
+    pelapor/
+    tamu/
+    user/
+  errors/                 Halaman error 403, 404, dan 500
+  landing/                Halaman publik
+  pelapor/                Dashboard, buat laporan, riwayat, profil
+  user/
+    dashboard/            Dashboard admin dan petugas
+    kategori/             Kelola kategori
+    laporan/              Laporan dan halaman cetak
+    lokasi/               Kelola lokasi
+    pelapor/              Kelola data pelapor
+    pelaporan/             Kelola data laporan
+    user/                 Kelola data user
+  login.php               Halaman pemilihan portal login
+
+proses/                   Endpoint dan helper lama; beberapa sedang
+                          dipertahankan untuk kompatibilitas
+  koneksi.php             Penghubung koneksi database
+  session.php             Pemeriksaan sesi melalui class Session
+  helper.php              Helper kompatibilitas
+  proses*.php             Endpoint pemrosesan form yang belum seluruhnya
+                          dimigrasikan ke controller
+  logout.php              Route logout kompatibilitas
+
+assets/
+  css/                    Stylesheet aplikasi dan landing
+  js/                     JavaScript, termasuk app-theme.js
+  images/                 Gambar laporan, pelapor, user, dan aset lain
+  plugins/                Plugin frontend
+
+landing/                  Halaman PHP publik versi lama/kompatibilitas
+uploads/                  Area file unggahan
+tools/                    SQL, data bantu, dan dokumentasi proyek
+vendor/                   Dependensi dan autoloader Composer
+
+Catatan:
+- Controller di src/Controllers adalah class, bukan URL yang langsung dibuka
+  browser. Route atau endpoint web harus memanggil controller tersebut.
+- Folder proses masih berisi endpoint lama yang digunakan form/halaman tertentu.
+  Migrasikan satu per satu dan pertahankan kompatibilitas sampai semua
+  pemanggil diperbarui serta diuji.

@@ -1,0 +1,180 @@
+.petugas-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    display: flex;
+    width: 260px;
+    height: 100vh;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(52, 211, 153, 0.2);
+    background: rgba(2, 38, 29, 0.98);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.petugas-sidebar__content {
+    min-width: 0;
+}
+
+.petugas-sidebar__brand {
+    min-height: 46px;
+    color: #fff;
+}
+
+.petugas-sidebar__brand:hover {
+    color: #fff;
+}
+
+.petugas-sidebar__theme-slot {
+    margin: 0 0.5rem 1rem;
+}
+
+.petugas-sidebar__divider {
+    margin: 1rem 0;
+    border: 0;
+    border-top: 1px solid rgba(52, 211, 153, 0.18);
+    opacity: 1;
+}
+
+.petugas-sidebar__nav {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.petugas-sidebar__link {
+    display: flex;
+    min-height: 47px;
+    align-items: center;
+    gap: 12px;
+    padding: 0.8rem 1rem;
+    border-radius: 0.85rem;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.petugas-sidebar__link i {
+    width: 20px;
+    flex: 0 0 20px;
+    text-align: center;
+}
+
+.petugas-sidebar__link:hover {
+    transform: translateX(3px);
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.petugas-sidebar__link.active {
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+
+.petugas-sidebar__footer {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 0.5rem 0.25rem;
+    border-top: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.petugas-sidebar__footer-link {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 12px;
+    padding: 0.65rem 1rem;
+    border-radius: 0.75rem;
+    color: #81958e;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.petugas-sidebar__footer-link i {
+    width: 20px;
+    flex: 0 0 20px;
+    color: #34d399;
+    text-align: center;
+}
+
+.petugas-sidebar__footer-link:hover {
+    background: rgba(16, 185, 129, 0.1);
+    color: #eafff3;
+}
+
+.petugas-sidebar__footer-link.petugas-sidebar__logout {
+    color: #f43f5e;
+}
+
+.petugas-sidebar__footer-link.petugas-sidebar__logout i {
+    color: #f43f5e;
+}
+
+.petugas-sidebar__footer-link.petugas-sidebar__logout:hover {
+    background: rgba(244, 63, 94, 0.08);
+    color: #fda4af;
+}
+
+@media (max-width: 767px) {
+    body.petugas-panel {
+        flex-direction: column;
+    }
+
+    .petugas-sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        flex: 0 0 auto;
+        padding: 1rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .petugas-sidebar__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .petugas-sidebar__brand {
+        margin: 0 !important;
+    }
+
+    .petugas-sidebar__theme-slot {
+        margin: 0;
+    }
+
+    .petugas-sidebar__divider {
+        display: none;
+    }
+
+    .petugas-sidebar__nav {
+        display: flex;
+        width: 100%;
+    }
+
+    .petugas-sidebar__link {
+        flex: 1;
+        justify-content: center;
+        padding: 0.7rem 0.5rem;
+    }
+
+    .petugas-sidebar__footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+}
